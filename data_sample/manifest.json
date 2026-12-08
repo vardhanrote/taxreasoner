@@ -1,0 +1,80 @@
+{
+  "base_seed": 42,
+  "splits": {
+    "sft": {
+      "path": "data_sample\\sft.jsonl",
+      "count": 50,
+      "family_counts": {
+        "new_regime_income_tax": 10,
+        "regime_comparison": 10,
+        "rebate_marginal_relief": 10,
+        "gst_invoice": 10,
+        "multi_step_word_problem": 10
+      },
+      "template_ids": [
+        "f1_train_1",
+        "f1_train_2",
+        "f2_train_1",
+        "f3_train_1",
+        "f4_train_1",
+        "f5_train_1"
+      ]
+    },
+    "grpo": {
+      "path": "data_sample\\grpo.jsonl",
+      "count": 50,
+      "family_counts": {
+        "new_regime_income_tax": 10,
+        "regime_comparison": 10,
+        "rebate_marginal_relief": 10,
+        "gst_invoice": 10,
+        "multi_step_word_problem": 10
+      },
+      "template_ids": [
+        "f1_train_1",
+        "f1_train_2",
+        "f2_train_1",
+        "f3_train_1",
+        "f4_train_1",
+        "f5_train_1"
+      ]
+    },
+    "bench": {
+      "path": "data_sample\\bench.jsonl",
+      "count": 25,
+      "family_counts": {
+        "new_regime_income_tax": 5,
+        "regime_comparison": 5,
+        "rebate_marginal_relief": 5,
+        "gst_invoice": 5,
+        "multi_step_word_problem": 5
+      },
+      "template_ids": [
+        "f1_heldout_1",
+        "f1_heldout_2",
+        "f2_heldout_1",
+        "f3_heldout_1",
+        "f4_heldout_1",
+        "f5_heldout_1"
+      ]
+    },
+    "hard": {
+      "path": "data_sample\\hard.jsonl",
+      "count": 10,
+      "family_counts": {
+        "new_regime_income_tax": 2,
+        "regime_comparison": 2,
+        "rebate_marginal_relief": 2,
+        "gst_invoice": 2,
+        "multi_step_word_problem": 2
+      },
+      "template_ids": [
+        "f1_heldout_1",
+        "f2_heldout_1",
+        "f3_heldout_1",
+        "f4_heldout_1",
+        "f5_heldout_1"
+      ]
+    }
+  }
+}

@@ -1,0 +1,444 @@
+# Official Indian Income Tax & GST Rules — FY 2026-27 (Tax Year 2026-27 / AY 2027-28)
+# Currency: INR (Indian Rupees)
+
+metadata:
+  financial_year: "2026-27"
+  tax_year: "2026-27"
+  assessment_year: "2027-28"
+  effective_from: "2026-04-01"
+  effective_to: "2027-03-31"
+  currency: "INR"
+  last_verified: "2026-12-08"
+  sources:
+    - id: "IT_ACT_2025"
+      title: "The Income-tax Act, 2025 (effective 1 April 2026)"
+      publisher: "Ministry of Finance / Income Tax Department, Government of India"
+      url: "https://www.incometaxindia.gov.in"
+    - id: "FINANCE_ACT_2026"
+      title: "Union Budget 2026-27 & The Finance Act, 2026"
+      publisher: "Ministry of Finance / Press Information Bureau (PIB)"
+      url: "https://www.indiabudget.gov.in"
+    - id: "PIB_BUDGET_2026"
+      title: "PIB Releases on Union Budget 2026-27 Direct Tax Proposals"
+      publisher: "Press Information Bureau, Government of India"
+      url: "https://pib.gov.in"
+    - id: "GST_COUNCIL_56"
+      title: "56th GST Council Meeting Recommendations (3 September 2025, effective 22 September 2025)"
+      publisher: "GST Council / Press Information Bureau (PIB)"
+      url: "https://gstcouncil.gov.in"
+    - id: "CBIC_NOTIF_9_2025"
+      title: "Notification No. 9/2025-Central Tax (Rate) dated 17 September 2025 (superseding 1/2017-CT(R))"
+      publisher: "Central Board of Indirect Taxes and Customs (CBIC)"
+      url: "https://taxinformation.cbic.gov.in"
+    - id: "CBIC_NOTIF_10_2025"
+      title: "Notification No. 10/2025-Central Tax (Rate) dated 17 September 2025 (exempt goods, superseding 2/2017-CT(R))"
+      publisher: "Central Board of Indirect Taxes and Customs (CBIC)"
+      url: "https://taxinformation.cbic.gov.in"
+    - id: "CBIC_NOTIF_15_2025"
+      title: "Notification No. 15/2025-Central Tax (Rate) dated 17 September 2025 (amending 11/2017-CT(R) for services)"
+      publisher: "Central Board of Indirect Taxes and Customs (CBIC)"
+      url: "https://taxinformation.cbic.gov.in"
+    - id: "CBIC_NOTIF_19_2025"
+      title: "Notification No. 19/2025-Central Tax (tobacco/pan masala RSP/MRP valuation & 40% transition effective 1 February 2026)"
+      publisher: "Central Board of Indirect Taxes and Customs (CBIC)"
+      url: "https://www.cbic.gov.in"
+    - id: "GST_COUNCIL_57"
+      title: "57th GST Council Meeting Recommendations (8 October 2026)"
+      publisher: "GST Council / Press Information Bureau (PIB)"
+      url: "https://pib.gov.in"
+
+income_tax:
+  governing_statutes:
+    - "Income-tax Act, 2025"
+    - "Finance Act, 2026"
+  default_regime: "new"
+
+  cess:
+    name: "Health and Education Cess"
+    rate: 0.04
+    applies_to: "income_tax_plus_surcharge"
+    citations: ["IT_ACT_2025", "FINANCE_ACT_2026"]
+
+  new_regime:
+    section: "Section 202(1), Income-tax Act, 2025 (erstwhile Section 115BAC)"
+    is_default: true
+    applicable_to: ["individual", "huf", "aop_non_coop", "boi", "artificial_juridical_person"]
+    citations: ["IT_ACT_2025", "FINANCE_ACT_2026", "PIB_BUDGET_2026"]
+
+    slabs:
+      - min_income: 0
+        max_income: 400000
+        rate: 0.00
+      - min_income: 400000
+        max_income: 800000
+        rate: 0.05
+      - min_income: 800000
+        max_income: 1200000
+        rate: 0.10
+      - min_income: 1200000
+        max_income: 1600000
+        rate: 0.15
+      - min_income: 1600000
+        max_income: 2000000
+        rate: 0.20
+      - min_income: 2000000
+        max_income: 2400000
+        rate: 0.25
+      - min_income: 2400000
+        max_income: null
+        rate: 0.30
+
+    deductions:
+      standard_deduction_salary_pension:
+        amount: 75000
+        section: "Section 19, Income-tax Act, 2025"
+        citations: ["IT_ACT_2025", "FINANCE_ACT_2026"]
+      family_pension:
+        fraction_of_pension: 0.3333333333
+        max_amount: 25000
+        rule: "lower_of_fraction_or_max"
+        section: "Section 93(1)(d), Income-tax Act, 2025 (erstwhile Section 57(iia))"
+        citations: ["IT_ACT_2025"]
+      employer_nps:
+        max_rate_of_salary: 0.14
+        salary_definition: "Basic + Dearness Allowance"
+        eligible_employers: ["central_government", "state_government", "private_sector"]
+        section: "Section 124(2), Income-tax Act, 2025 (erstwhile Section 80CCD(2))"
+        citations: ["IT_ACT_2025"]
+      disallowed_chapter_viii_deductions:
+        - "Section 123 (erstwhile 80C)"
+        - "Section 124(3) self-NPS (erstwhile 80CCD(1B))"
+        - "Section 126 health insurance (erstwhile 80D)"
+        - "Section 153 deposit/savings interest (erstwhile 80TTA/80TTB)"
+
+    rebate:
+      section: "Section 156, Income-tax Act, 2025 (erstwhile Section 87A)"
+      eligible_residency: ["resident_individual"]
+      max_taxable_income: 1200000
+      max_rebate_amount: 60000
+      effective_zero_tax_salary: 1275000
+      excludes_special_rate_income: true
+      marginal_relief: true
+      marginal_relief_rule: "Total tax before cess cannot exceed (total_taxable_income - 1200000)"
+      citations: ["IT_ACT_2025", "FINANCE_ACT_2026", "PIB_BUDGET_2026"]
+
+    surcharge:
+      max_rate: 0.25
+      special_rate_cap: 0.15
+      special_rate_cap_applies_to: ["dividend", "stcg_sec_196", "ltcg_sec_197", "ltcg_sec_198"]
+      marginal_relief: true
+      tiers:
+        - min_income: 0
+          max_income: 5000000
+          rate: 0.00
+        - min_income: 5000000
+          max_income: 10000000
+          rate: 0.10
+        - min_income: 10000000
+          max_income: 20000000
+          rate: 0.15
+        - min_income: 20000000
+          max_income: null
+          rate: 0.25
+      citations: ["IT_ACT_2025", "FINANCE_ACT_2026"]
+
+  old_regime:
+    is_default: false
+    opt_in_requirement: "Must be opted while filing return within due date"
+    citations: ["IT_ACT_2025", "FINANCE_ACT_2026"]
+
+    slabs_by_age:
+      below_60:
+        description: "Resident / Non-resident individuals below 60 years"
+        slabs:
+          - min_income: 0
+            max_income: 250000
+            rate: 0.00
+          - min_income: 250000
+            max_income: 500000
+            rate: 0.05
+          - min_income: 500000
+            max_income: 1000000
+            rate: 0.20
+          - min_income: 1000000
+            max_income: null
+            rate: 0.30
+      senior_60_to_79:
+        description: "Resident senior citizens aged 60 to 79 years"
+        slabs:
+          - min_income: 0
+            max_income: 300000
+            rate: 0.00
+          - min_income: 300000
+            max_income: 500000
+            rate: 0.05
+          - min_income: 500000
+            max_income: 1000000
+            rate: 0.20
+          - min_income: 1000000
+            max_income: null
+            rate: 0.30
+      super_senior_80_plus:
+        description: "Resident super senior citizens aged 80 years and above"
+        slabs:
+          - min_income: 0
+            max_income: 500000
+            rate: 0.00
+          - min_income: 500000
+            max_income: 1000000
+            rate: 0.20
+          - min_income: 1000000
+            max_income: null
+            rate: 0.30
+
+    deductions:
+      standard_deduction_salary_pension:
+        amount: 50000
+        citations: ["IT_ACT_2025", "FINANCE_ACT_2026"]
+      family_pension:
+        fraction_of_pension: 0.3333333333
+        max_amount: 15000
+        rule: "lower_of_fraction_or_max"
+        citations: ["IT_ACT_2025"]
+      sec_123_investments:
+        erstwhile_section: "Section 80C"
+        section: "Section 123 (read with Schedule XV), Income-tax Act, 2025"
+        max_amount: 150000
+        citations: ["IT_ACT_2025"]
+      sec_124_nps_self:
+        erstwhile_section: "Section 80CCD(1B)"
+        section: "Section 124(3), Income-tax Act, 2025"
+        max_amount: 50000
+        citations: ["IT_ACT_2025"]
+      sec_124_nps_employer:
+        erstwhile_section: "Section 80CCD(2)"
+        section: "Section 124(2), Income-tax Act, 2025"
+        max_rate_government: 0.14
+        max_rate_private: 0.10
+        citations: ["IT_ACT_2025"]
+      sec_126_health_insurance:
+        erstwhile_section: "Section 80D"
+        section: "Section 126, Income-tax Act, 2025"
+        self_family_below_60: 25000
+        self_family_senior: 50000
+        parents_below_60: 25000
+        parents_senior: 50000
+        citations: ["IT_ACT_2025"]
+      sec_153_deposit_interest:
+        erstwhile_section: "Section 80TTA / 80TTB"
+        section: "Section 153, Income-tax Act, 2025"
+        non_senior_savings_max: 10000
+        senior_citizen_deposits_max: 50000
+        citations: ["IT_ACT_2025"]
+      hra_exemption:
+        erstwhile_section: "Section 10(13A) read with Rule 2A"
+        rule: "Rule 279, Income-tax Rules, 2026"
+        metro_rate: 0.50
+        non_metro_rate: 0.40
+        salary_excess_rent_rate: 0.10
+        metro_cities:
+          - "Delhi"
+          - "Mumbai"
+          - "Kolkata"
+          - "Chennai"
+          - "Bengaluru"
+          - "Hyderabad"
+          - "Pune"
+          - "Ahmedabad"
+        citations: ["IT_ACT_2025"]
+      home_loan_interest_self_occupied:
+        erstwhile_section: "Section 24(b)"
+        max_deduction: 200000
+        citations: ["IT_ACT_2025", "FINANCE_ACT_2026"]
+
+    rebate:
+      section: "Section 156, Income-tax Act, 2025 (erstwhile Section 87A)"
+      eligible_residency: ["resident_individual"]
+      max_taxable_income: 500000
+      max_rebate_amount: 12500
+      citations: ["IT_ACT_2025", "FINANCE_ACT_2026"]
+
+    surcharge:
+      max_rate: 0.37
+      special_rate_cap: 0.15
+      special_rate_cap_applies_to: ["dividend", "stcg_sec_196", "ltcg_sec_197", "ltcg_sec_198"]
+      marginal_relief: true
+      tiers:
+        - min_income: 0
+          max_income: 5000000
+          rate: 0.00
+        - min_income: 5000000
+          max_income: 10000000
+          rate: 0.10
+        - min_income: 10000000
+          max_income: 20000000
+          rate: 0.15
+        - min_income: 20000000
+          max_income: 50000000
+          rate: 0.25
+        - min_income: 50000000
+          max_income: null
+          rate: 0.37
+      citations: ["IT_ACT_2025", "FINANCE_ACT_2026"]
+
+  capital_gains:
+    stcg_listed_equity_stt:
+      section: "Section 196, Income-tax Act, 2025 (erstwhile Section 111A)"
+      rate: 0.20
+      holding_period_max_months: 12
+      citations: ["IT_ACT_2025", "FINANCE_ACT_2026"]
+    ltcg_listed_equity_stt:
+      section: "Section 198, Income-tax Act, 2025 (erstwhile Section 112A)"
+      rate: 0.125
+      annual_exemption: 125000
+      holding_period_min_months_exclusive: 12
+      citations: ["IT_ACT_2025", "FINANCE_ACT_2026"]
+    ltcg_general:
+      section: "Section 197, Income-tax Act, 2025 (erstwhile Section 112)"
+      rate: 0.125
+      indexation_available: false
+      citations: ["IT_ACT_2025", "FINANCE_ACT_2026"]
+    share_buyback:
+      taxed_as: "capital_gains"
+      promoter_additional_effective_rate_corporate: 0.22
+      promoter_additional_effective_rate_non_corporate: 0.30
+      citations: ["FINANCE_ACT_2026", "PIB_BUDGET_2026"]
+
+  transaction_and_other_rates:
+    securities_transaction_tax:
+      futures_rate: 0.0005
+      options_premium_rate: 0.0015
+      options_exercise_rate: 0.0015
+      citations: ["FINANCE_ACT_2026", "PIB_BUDGET_2026"]
+    tcs_rationalized:
+      lrs_education_medical_threshold: 1000000
+      lrs_education_medical_rate: 0.02
+      overseas_tour_package_rate: 0.02
+      overseas_tour_package_threshold: 0
+      scrap_minerals_tendu_rate: 0.02
+      citations: ["FINANCE_ACT_2026", "PIB_BUDGET_2026"]
+    corporate_mat:
+      rate: 0.14
+      is_final_tax: true
+      new_credit_accumulation_allowed: false
+      citations: ["FINANCE_ACT_2026", "PIB_BUDGET_2026"]
+    presumptive_taxation:
+      section_44ada_professionals:
+        presumptive_profit_rate: 0.50
+        gross_receipts_limit_standard: 5000000
+        gross_receipts_limit_low_cash: 7500000
+        max_cash_receipts_ratio: 0.05
+        citations: ["IT_ACT_2025", "FINANCE_ACT_2026"]
+      section_44ad_business:
+        digital_profit_rate: 0.06
+        cash_profit_rate: 0.08
+        turnover_limit_standard: 20000000
+        turnover_limit_low_cash: 30000000
+        max_cash_turnover_ratio: 0.05
+        citations: ["IT_ACT_2025", "FINANCE_ACT_2026"]
+
+gst:
+  framework: "GST 2.0 Rationalized Rate Structure (CGST Act, 2017 / IGST Act, 2017)"
+  reform_effective_date: "2025-09-22"
+  tobacco_40pct_effective_date: "2026-02-01"
+  phased_out_slabs: [0.12, 0.28]
+  intra_state_split: "50% CGST + 50% SGST/UTGST"
+  inter_state_tax: "100% IGST"
+  citations:
+    - "GST_COUNCIL_56"
+    - "CBIC_NOTIF_9_2025"
+    - "CBIC_NOTIF_10_2025"
+    - "CBIC_NOTIF_15_2025"
+    - "CBIC_NOTIF_19_2025"
+    - "GST_COUNCIL_57"
+
+  rate_slabs:
+    - id: "nil"
+      total_rate: 0.00
+      cgst_rate: 0.00
+      sgst_rate: 0.00
+      igst_rate: 0.00
+      label: "Exempt / Nil Rate"
+      examples:
+        - "Fresh produce and essential food staples"
+        - "UHT milk and pre-packaged/labelled paneer"
+        - "Essential educational materials"
+        - "33 specified life-saving medicines"
+        - "Individual life insurance policies (term, ULIP, endowment)"
+        - "Individual and senior citizen health insurance policies (including family floaters)"
+      citations: ["GST_COUNCIL_56", "CBIC_NOTIF_10_2025"]
+
+    - id: "special_diamonds"
+      total_rate: 0.0025
+      cgst_rate: 0.00125
+      sgst_rate: 0.00125
+      igst_rate: 0.0025
+      label: "Special Niche Rate (0.25%)"
+      examples:
+        - "Rough and industrial diamonds"
+      citations: ["GST_COUNCIL_56", "CBIC_NOTIF_9_2025"]
+
+    - id: "special_precious_metals"
+      total_rate: 0.03
+      cgst_rate: 0.015
+      sgst_rate: 0.015
+      igst_rate: 0.03
+      label: "Special Niche Rate (3%)"
+      examples:
+        - "Gold, silver, precious metals, and jewelry"
+      citations: ["GST_COUNCIL_56", "CBIC_NOTIF_9_2025"]
+
+    - id: "merit"
+      total_rate: 0.05
+      cgst_rate: 0.025
+      sgst_rate: 0.025
+      igst_rate: 0.05
+      label: "Merit Rate (5%)"
+      examples:
+        - "Mass-consumption FMCG items (soaps, toothpaste, toothbrushes, hair oil)"
+        - "Processed foods and everyday household essentials"
+        - "Educational stationery, bicycles, kitchenware, and toys"
+        - "Footwear, leather goods, and select man-made fabrics"
+        - "Agricultural machinery, tractors, tractor parts, and bio-pesticides"
+        - "General and specified medicines"
+        - "Specified standard services (e.g., eligible hotel accommodation, transport)"
+      citations: ["GST_COUNCIL_56", "CBIC_NOTIF_9_2025", "CBIC_NOTIF_15_2025"]
+
+    - id: "standard"
+      total_rate: 0.18
+      cgst_rate: 0.09
+      sgst_rate: 0.09
+      igst_rate: 0.18
+      label: "Standard Rate (18%)"
+      examples:
+        - "Default rate for general goods and commercial services"
+        - "Small/mid-range cars (<=1200cc petrol / <=1500cc diesel)"
+        - "Motorcycles <=350cc and commercial goods vehicles"
+        - "Air conditioners, refrigerators, televisions, and cement"
+      citations: ["GST_COUNCIL_56", "CBIC_NOTIF_9_2025", "CBIC_NOTIF_15_2025"]
+
+    - id: "demerit"
+      total_rate: 0.40
+      cgst_rate: 0.20
+      sgst_rate: 0.20
+      igst_rate: 0.40
+      label: "Demerit & Luxury Rate (40%)"
+      examples:
+        - "Aerated and caffeinated beverages"
+        - "Large/luxury passenger vehicles and motorcycles >350cc"
+        - "Yachts and private aircraft"
+        - "Tobacco products and pan masala (effective 2026-02-01 with RSP/MRP valuation)"
+      citations: ["GST_COUNCIL_56", "CBIC_NOTIF_9_2025", "CBIC_NOTIF_19_2025"]
+
+  composition_scheme:
+    goods_manufacturers_traders_threshold: 15000000
+    special_category_states_threshold: 7500000
+    service_providers_sec_10_2a_threshold: 5000000
+    citations: ["GST_COUNCIL_56"]
+
+  compliance_updates_57th_council:
+    meeting_date: "2026-10-08"
+    prosecution_threshold: 50000000
+    general_penalty: 10000
+    small_consumer_facing_optional_scheme_threshold: 50000000
+    citations: ["GST_COUNCIL_57"]

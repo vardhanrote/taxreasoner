@@ -1,0 +1,37 @@
+@"
+# Python & environments
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Secrets & local configs
+.env
+*.pem
+*.key
+
+# Training artifacts, checkpoints & caches (host weights on Hugging Face instead)
+wandb/
+outputs/
+checkpoints/
+*.safetensors
+*.bin
+*.pt
+*.pth
+*.gguf
+*.model
+data/raw/
+data/generated/
+
+# Frontend (for Week 4 demo/)
+demo/node_modules/
+demo/.next/
+demo/dist/
+
+# OS / IDE
+.DS_Store
+Thumbs.db
+"@ | Set-Content -Path .gitignore -Encoding UTF8
